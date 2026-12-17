@@ -39,6 +39,10 @@ svg text{fill:var(--soft);font-size:13px;font-family:inherit}svg{display:block;m
 .ls li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line);flex-wrap:wrap}.ls li>span{flex:1}.ls label{display:flex;align-items:center;gap:10px;flex:1 1 120px;min-height:40px;cursor:pointer}
 input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:#5560ad;flex:none}.ls small{display:block;font-size:13px;color:var(--soft)}.done{text-decoration:line-through;opacity:.65}.all{font-weight:700}
 .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#dlg{border:0;border-radius:20px;padding:20px;width:min(92vw,420px);margin:6vh auto auto;background:var(--card);color:var(--ink)}#dlg::backdrop{background:rgb(20 22 45/.6)}
+#op{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}#op button{padding:0 4px}#op [aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+#mon{width:100%;min-height:64px;font:700 34px 'Barlow Condensed','Arial Narrow',sans-serif}#mon::placeholder{color:var(--soft);opacity:.7}.dos{display:grid;grid-template-columns:1fr 1.600fr;gap:10px;margin-top:14px}.dos button{min-height:52px}
+#av{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#14172b;color:#fff;border-radius:14px;padding:6px 8px 6px 18px;display:flex;gap:12px;align-items:center;width:max-content;max-width:92vw;z-index:5;box-shadow:0 6px 20px rgb(0 0 0/.35)}#av button{flex:none;background:#3f4477;color:#fff;border:0}
 #fc{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}#fc input{flex:1 1 130px}
 #cta,#lin{width:100%}#kD{grid-area:1/7/3/11}#kB{grid-area:1/11/2/13}#kE{grid-area:2/11/3/13}
 @media(max-width:1139px){#kD{grid-area:2/1/4/5}#kB{grid-area:2/5/3/7}#kE{grid-area:3/5/4/7}.g{grid-template-columns:repeat(6,minmax(0,1fr))}.k{grid-column:span var(--m)}}
@@ -51,7 +55,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:#5560ad;fl
 <section class="k half" style="--s:2;--m:2;--o:3"><div class="ic"><svg viewBox="0 0 32 32"><circle cx="20" cy="20" r="8"/><path d="M20 16v8M18 18h3.500M18.500 22H22M7 26V8M3 12l4-4 4 4"/></svg><h2>Ingresos</h2></div><p>Sueldo y comisiones</p><div class="num" id="kI"></div></section>
 <section class="k" style="--s:2;--m:2;--o:3"><div class="ic"><svg viewBox="0 0 32 32"><path d="M8 4h16v24l-4-3-4 3-4-3-4 3zM12 10h8M12 15h8M12 20h5"/></svg><h2>Por pagar</h2></div><p id="kPn"></p><div class="num" id="kP"></div></section>
 <section id="kD" class="k" style="--s:4;--m:4;--o:5"><h2>Distribución</h2><p>A dónde va lo que entra este mes</p><div class="dn" id="dist"></div></section>
-<section id="kB" class="k" style="--s:2;--m:2;--o:1"><h2 id="sT"></h2><p id="sN"></p><div class="num" id="kS" style="font-size:clamp(30px,2.800vw,44px)"></div></section>
+<section id="kB" class="k" style="--s:2;--m:2;--o:1"><h2 id="sT"></h2><p id="sN"></p><div class="num" id="kS" style="font-size:clamp(30px,2.800vw,44px)"></div><button class="p ed" style="margin-top:12px;width:100%">Editar saldo</button></section>
 <section id="kE" class="k" style="--s:2;--m:3;--o:6"><h2>Cómo venís</h2><p>Pagos del mes</p><ul class="chips" id="est"></ul></section>
 <section class="k" style="--s:3;--m:3;--o:6"><h2>Cuentas del depto</h2><p>Tu mitad de cada una</p><svg id="cta" height="190" role="img" aria-label="Tu mitad de las cuentas del depto"></svg></section>
 <section class="k dk" style="--s:3;--m:3;--o:6"><h2>Comparado con el mes anterior</h2><p id="fN"></p><div class="hb" id="flu"></div></section>
@@ -60,13 +64,15 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:#5560ad;fl
 <section class="k" style="--s:4;--m:2;--o:6"><h2>Gastos más altos</h2><p>Tu parte</p><ul class="chips" id="alt"></ul></section>
 <section class="k" style="--s:5;--m:4;--o:7"><h2>Cuotas que vienen</h2><p id="cuN"></p><div class="hb" id="cu"></div></section>
 <section class="k" style="--s:7;--m:6;--o:6"><h2>Tu parte, mes a mes</h2><ul class="lg" style="display:flex;gap:18px"><li style="--q:var(--a)"><span>Compartido</span></li><li style="--q:var(--b)"><span>Solo mío</span></li></ul><svg id="lin" height="210" role="img" aria-label="Tu parte compartida y solo tuya en cada mes"></svg></section>
-<section class="k" style="--s:6;--m:6;--o:2"><h2>Por día podés gastar</h2><div class="num" id="dia" style="font-size:46px;margin:4px 0"></div><p id="diaN"></p><div class="f"><label>Plata que tengo hoy<input id="saldo" inputmode="numeric" placeholder="Sin cargar"></label><label>Norterama me debe<input id="falta" inputmode="numeric" placeholder="$0"></label><label id="gL">Ya gasté del resto<input id="gastado" inputmode="numeric" placeholder="$0"></label><label>Cobré Norterama el<input id="cobro" type="date"></label><label>Próximo sueldo, a más tardar<input id="hasta" type="date"></label></div><button id="cobN" class="p" style="margin-top:12px" hidden></button></section>
+<section class="k" style="--s:6;--m:6;--o:2"><h2>Por día podés gastar</h2><div class="num" id="dia" style="font-size:46px;margin:4px 0"></div><p id="diaN"></p><div class="f"><label>Plata que tengo hoy<button type="button" class="ed" id="saldo" style="display:block;width:100%;margin-top:3px;text-align:left;font-weight:700"></button></label><label>Norterama me debe<input id="falta" inputmode="numeric" placeholder="$0"></label><label id="gL">Ya gasté del resto<input id="gastado" inputmode="numeric" placeholder="$0"></label><label>Cobré Norterama el<input id="cobro" type="date"></label><label>Próximo sueldo, a más tardar<input id="hasta" type="date"></label></div><button id="cobN" class="p" style="margin-top:12px" hidden></button></section>
 <section class="k" style="--s:6;--m:6;--o:8"><h2>Sueldo y comisiones</h2><p>Las comisiones suman cuando las marcás como cobradas</p><div class="f"><label>Sueldo Norterama<input id="sueldo" inputmode="numeric"></label><label>Monotributo que te suman<input id="mono" inputmode="numeric"></label></div><ul class="ls" id="com" style="margin-top:12px"></ul><form id="fc"><input id="cEv" placeholder="Evento de Casa Antropo" aria-label="Evento" required maxlength="80"><input id="cMo" inputmode="numeric" placeholder="Monto" aria-label="Monto de la comisión" required><button class="p">Agregar</button></form></section>
 <section class="k" style="--s:4;--m:3;--o:4"><div class="hd"><h2>A devolverle a tu novia</h2><h2 id="tS"></h2></div><p>Tu mitad de lo que pagó ella</p><ul class="ls" id="lS"></ul></section>
 <section class="k" style="--s:4;--m:3;--o:4"><div class="hd"><h2>Pagás vos y se divide</h2><h2 id="tT"></h2></div><p>Tu tarjeta y Claro. Ella te pasa su mitad</p><ul class="ls" id="lT"></ul></section>
 <section class="k" style="--s:4;--m:6;--o:4"><div class="hd"><h2>Solo míos</h2><h2 id="tM"></h2></div><p>Incluye el monotributo</p><ul class="ls" id="lM"></ul></section>
-<section class="k" style="--s:12;--m:6;--o:9"><h2>Planilla</h2><p>Los gastos se cargan en la planilla. Si pusiste la plata que tenés hoy, marcar un pago la resta y marcar un cobro la suma.</p><ul class="ls" id="rev"></ul><p style="margin:12px 0 0"><a id="ln" style="color:var(--a);font-weight:700">Abrir la planilla Gastos</a></p><div id="dev" hidden><button id="cp" style="margin-top:12px">Copiar link para otro dispositivo</button><p class="n" id="cpN" style="margin-top:6px">Lleva tus marcas y saldos de ahora. No lo compartas con nadie.</p></div></section>
+<section class="k" style="--s:12;--m:6;--o:9"><h2>Planilla</h2><p>Los gastos se cargan en la planilla. Cuando cargás tu saldo, marcar un pago la resta y marcar un cobro la suma.</p><ul class="ls" id="rev"></ul><p style="margin:12px 0 0"><a id="ln" style="color:var(--a);font-weight:700">Abrir la planilla Gastos</a></p><div id="dev" hidden><button id="cp" style="margin-top:12px">Copiar link para otro dispositivo</button><p class="n" id="cpN" style="margin-top:6px">Lleva tus marcas y saldos de ahora. No lo compartas con nadie.</p></div></section>
 </main>
+<dialog id="dlg" aria-labelledby="dT"><form id="dF"><h2 id="dT">Tu plata de hoy</h2><div id="op"><button type="button" data-o="=">Tengo</button><button type="button" data-o="-">Gasté</button><button type="button" data-o="+">Cobré</button></div><input id="mon" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-label="Monto"><p id="dN" class="n" role="status" style="min-height:44px;margin-top:8px;font-size:16px"></p><div class="dos"><button type="button" id="dX">Cancelar</button><button class="p" id="dG">Guardar</button></div></form></dialog>
+<div id="av" role="status" hidden><span id="avT"></span><button id="avB">Deshacer</button></div>
 <script>
 {
 const PWA=true,SID='';
@@ -151,7 +157,7 @@ function draw(){
   $('diaN').textContent=days<=0?'Este período ya terminó.':left<0?'Te faltan '+$$(-left)+'.':$$(left)+' para '+days+(days===1?' día':' días')+', del '+sd(st)+' al '+sd(end)+', por si el próximo sueldo se atrasa.'+(real&&debe?' Con lo que te deben serían '+$$(Math.max(0,Math.floor(todo/days)))+' por día.':'');
   $('gL').hidden=real;$('cobN').hidden=!(real&&d.falta>0&&ready);$('cobN').textContent='Norterama ya me pagó '+$$(d.falta);
   const set=(i,v)=>{if(document.activeElement!==$(i))$(i).value=v;$(i).disabled=!ready};
-  set('gastado',d.gastado?$$(d.gastado):'');set('saldo',real?$$(d.saldo):'');set('falta',d.falta?$$(d.falta):'');set('cobro',d.cobro);set('hasta',iso(end));set('sueldo',$$(d.sueldo));set('mono',$$(d.mono));
+  set('gastado',d.gastado?$$(d.gastado):'');for(const b of document.querySelectorAll('.ed'))b.disabled=!ready;$('saldo').textContent=real?$$(d.saldo)+'  ·  Cambiar':'Cargar';set('falta',d.falta?$$(d.falta):'');set('cobro',d.cobro);set('hasta',iso(end));set('sueldo',$$(d.sueldo));set('mono',$$(d.mono));
   // listas
   const f=document.activeElement?.id,ck=(k,t,y,cl='')=>`<li class="${cl}"><label for="c_${esc(k)}"><input type="checkbox" id="c_${esc(k)}" data-k="${esc(k)}" ${P[k]?'checked':''} ${ready?'':'disabled'}><span class="${P[k]?'done':''}">${esc(t)}</span></label><b>${$$(y)}</b></li>`;
   $('tS').textContent=$$(sh);$('tT').textContent=$$(tc);$('tM').textContent=$$(mi+d.mono);
@@ -182,9 +188,22 @@ function drawAll(){
 const hm=t=>{const d=new Date(t),h=d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false});return iso(d)===iso(new Date())?'hoy a las '+h:'el '+sd(d)+' a las '+h};
 $('mes').onchange=e=>{cur=e.target.value;draw()};
 $('act').onclick=async()=>{$('act').disabled=true;say('Leyendo tu planilla…');await reload();$('act').disabled=false};
-$('saldo').onchange=e=>{const v=num(e.target.value);e.target.blur();save({saldo:v})};
+// editar la plata de hoy: poner el saldo, restar un gasto o sumar un cobro
+let op='=',back=null,avt;
+const nuevo=()=>{const v=num($('mon').value),a=D().saldo;return v==null?null:op==='='?v:(a||0)+(op==='-'?-v:v)};
+const ver=()=>{const a=D().saldo,n=nuevo();for(const b of $('op').children){b.setAttribute('aria-pressed',b.dataset.o===op);b.disabled=a==null&&b.dataset.o!=='='}
+  $('mon').placeholder=op==='='?'¿Cuánto tenés?':op==='-'?'¿Cuánto gastaste?':'¿Cuánto cobraste?';$('dN').textContent=n==null?(a==null?'':'Ahora figura '+$$(a)+'.'):op==='='?'Va a quedar '+$$(n)+'.':$$(a)+(op==='-'?' menos ':' más ')+$$(num($('mon').value))+', te quedan '+$$(n)+'.';$('dG').disabled=n==null};
+const aviso=(t,b)=>{back=b;$('avT').textContent=t;$('avB').hidden=!b;$('av').hidden=false;clearTimeout(avt);avt=setTimeout(()=>$('av').hidden=true,8000)};
+for(const b of document.querySelectorAll('.ed'))b.onclick=()=>{op='=';$('mon').value='';ver();$('dlg').showModal();$('mon').focus()};
+$('op').onclick=e=>{if(e.target.dataset.o){op=e.target.dataset.o;ver();$('mon').focus()}};
+// puntos de miles mientras escribe; lo que sigue a una coma son centavos
+$('mon').oninput=e=>{const[a,c]=e.target.value.split(',');const n=a.replace(/\D/g,'').slice(0,9);e.target.value=n?$$(+n)+(c!=null?','+c.replace(/\D/g,'').slice(0,2):''):'';ver()};
+$('dX').onclick=()=>$('dlg').close();
+$('dF').onsubmit=e=>{e.preventDefault();const n=nuevo();if(n==null)return;const a=D().saldo,m=cur;save({saldo:n});$('dlg').close();aviso('Guardado, tenés '+$$(n),()=>{if(cur===m)save({saldo:a})})};
+$('avB').onclick=()=>{back?.();$('av').hidden=true};
+for(const i of['falta','gastado','sueldo','mono'])$(i).onfocus=e=>setTimeout(()=>e.target.select(),0);
 $('cobN').onclick=()=>{const d=D();save({saldo:d.saldo+d.falta,falta:0})};
-for(const i of['gastado','sueldo','mono','falta'])$(i).onchange=e=>{const v=num(e.target.value);e.target.blur();save({[i]:Math.max(0,v??(i==='gastado'||i==='falta'?0:D()[i]))})};
+for(const i of['gastado','sueldo','mono','falta'])$(i).onchange=e=>{const v=num(e.target.value);e.target.blur();const o=D()[i],n=Math.max(0,v??(i==='gastado'||i==='falta'?0:o)),m=cur;save({[i]:n});aviso('Guardado, '+$$(n),()=>{if(cur===m)save({[i]:o})})};
 for(const i of['cobro','hasta'])$(i).onchange=e=>save({[i]:e.target.value});
 document.addEventListener('change',e=>{const k=e.target.dataset?.k,c=e.target.dataset?.c,on=e.target.checked;if(!k&&!c)return;const d=D();
   if(k){const it=S.find(x=>x.id===cur).items,v=k==='ella'?sum(it,dev):k==='tarj'?full(it):k==='suya'?sum(it,tj)-full(it):k==='mono'?d.mono:sum(it,i=>'i_'+i.k===k);save({pagado:{...d.pagado,[k]:on},...(d.saldo!=null?{saldo:d.saldo+(on?-v:v)}:{})})}
@@ -225,7 +244,7 @@ function appMode(){
   $('ini').onsubmit=e=>{e.preventDefault();const m=$('lk').value.match(/\/d\/([\w-]{20,})/);if(!m)return say('Ese no parece un link de Google Sheets. Copialo desde Compartir.');sid=m[1];keep();say('Leyendo tu planilla…');start()};
   $('cp').onclick=async()=>{const u=location.origin+location.pathname+'#d='+b64(JSON.stringify({sid,docs,coms}));try{await navigator.clipboard.writeText(u);$('cpN').textContent='Link copiado. Abrilo en tu otro dispositivo.'}catch{$('cpN').textContent='No pude copiar el link.'}};
   addEventListener('online',()=>reload());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(L.at||0)>6e5)reload()});
-  navigator.serviceWorker?.register('sw.js');navigator.storage?.persist?.();start();
+  const sw=navigator.serviceWorker;if(sw){const had=sw.controller;sw.addEventListener('controllerchange',()=>{if(had&&!$('dlg').open)location.reload()});sw.register('sw.js')}navigator.storage?.persist?.();start();
 }
 PWA?appMode():claudeMode();
 }

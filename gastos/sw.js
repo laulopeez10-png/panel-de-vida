@@ -1,4 +1,4 @@
-const C='mis-gastos-v1',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const C='mis-gastos-v2',F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mis-gastos-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
